@@ -1,49 +1,88 @@
-# Multi-Agent Mock Interview System
+# SQL Generation Assistant
 
-A simple AI mock interview app where two agents work together to conduct an interview - one picks the questions, the other evaluates the answers.
+A simple AI-powered application that converts natural language questions into SQL queries using Llama 3 (Ollama). Users can generate SQL, validate it, execute it on a SQLite database, and view the results.
 
-## How it works
+## Features
 
-- **Question Agent** - picks the next question from the question bank
-- **Evaluator Agent** - sends your answer to Llama3 (via Ollama) and gives a score + feedback
-- **Coordinator** - runs the interview by going back and forth between the two agents, and keeps track of scores
+- Convert English questions into SQL
+- Generate SQL using Llama 3 (Ollama)
+- Execute SELECT queries on SQLite
+- Display query results in a table
+- Explain generated SQL in simple English
 
-## Files
+## Technologies Used
 
-- `main.py` - run this to start
-- `question_agent.py` - Question Agent
-- `evaluator_agent.py` - Evaluator Agent
-- `coordinator.py` - manages the interview flow
-- `llm_engine.py` - talks to Ollama/Llama3
-- `questions.py` - list of interview questions
-- `report_generator.py` - saves the final report to a text file
+- Python
+- FastAPI
+- SQLite
+- Ollama (Llama 3)
+- HTML
+- CSS
+- JavaScript
 
-## Setup
+## Project Structure
 
-1. Install Ollama and pull the model:
+```
+sql-generation-assistant/
+│
+├── backend/
+│   ├── main.py
+│   ├── database.py
+│   ├── llm_service.py
+│   ├── sql_validator.py
+│   ├── shop.db
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
+└── README.md
+```
+
+## Installation
+
+1. Clone the repository.
+
+2. Install dependencies.
+
 ```bash
+pip install -r requirements.txt
+```
+
+3. Start Ollama.
+
+```bash
+ollama serve 
+  or
 ollama pull llama3
-ollama serve
+ollama run llama3
 ```
 
-2. Install the only dependency:
+4. Run the application.
+
 ```bash
-pip install requests
+uvicorn main:app --reload
 ```
 
-3. Run it:
-```bash
-python main.py
+5. Open your browser.
+
+```
+http://localhost:8000
 ```
 
-## How to use
+## Sample Questions
 
-- Enter your name
-- Answer each question when asked
-- After each answer, the Evaluator Agent gives you a score out of 10 with feedback
-- Type `no` when asked to continue if you want to stop early
-- At the end, a report is saved in the `reports/` folder
+- Show all employees.
+- List employees with their salaries.
+- Show employees in the Engineering department.
+- Display all projects.
+- Show departments in the company.
 
-## Sample questions covered
+## Future Improvements
 
-Python, OOP, Machine Learning, Deep Learning, Transformers, LLMs, RAG, AI Agents
+- Support multiple databases
+- Improve SQL validation
+- Add query history
+- Better user interface
